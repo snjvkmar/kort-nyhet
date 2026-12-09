@@ -7,7 +7,7 @@ Mobile-first PWA of short news cards, Norwegian (nb-NO) UI. One card per screen,
 - API: Hono in src/worker. Validation: zod schemas in src/shared, shared by worker and admin.
 - Data: D1 (binding DB). Images in R2 (binding IMAGES), served at /img/:key.
 - Admin auth: Cloudflare Access JWT (header Cf-Access-Jwt-Assertion) verified with jose against ACCESS_TEAM_DOMAIN and ACCESS_AUD; email must exist in editors. Dev bypass: DEV_EDITOR_EMAIL, only when ENVIRONMENT=dev. No own login pages, no email sending.
-- Tests: vitest with @cloudflare/vitest-pool-workers.
+- Tests: vitest with @cloudflare/vitest-plugin (renamed from @cloudflare/vitest-pool-workers).
 
 ## Layout
 src/reader (PWA, index.html) | src/admin (SPA, admin/index.html) | src/worker (Hono) | src/shared (types, zod, strings.ts) | migrations (D1) | seed (dev data)
