@@ -20,3 +20,9 @@
 - Cards fill the space between header and tab bar (100dvh flex layout) rather than calc(100dvh - tab bar), so the sticky slider never covers a card.
 - src/shared/theme.css holds the tokens, dark via prefers-color-scheme; Inter latin variable woff2 self-hosted from @fontsource-variable/inter (added: npm package for the font file, no runtime code).
 - Cards without image get a category-colour block. Save/share buttons render but are wired in prompt 5. test/time.test.ts adds 2 tests; 28 pass.
+
+## 5. Reader extras (2026-12-09)
+- /c/:id fetches the shared card first, then continues with For deg (deduped); a missing card shows a toast. Share uses navigator.share with the /c/:id URL, else copies it and shows a toast.
+- Bookmark saves full card snapshots in localStorage (kn.saved.v1, newest first, max 200); /lagret shows them as the same snap cards. Pure helpers live in src/reader/store.ts so the Worker test suite can cover them.
+- /mer: theme (system/light/dark via data-theme on html), text size (normal/large via data-text), about, iPhone install steps. Prefs in kn.prefs.v1, applied before first render.
+- End card "Du er à jour", empty/error states with retry (auto-retry when back online), offline banner via navigator.onLine; reduced motion turns JS smooth scrolling off too. 4 new tests, 32 pass; checked in Chromium (iPhone 13) with screenshots in project files screenshots/prompt-5.

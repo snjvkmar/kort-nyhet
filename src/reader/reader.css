@@ -115,13 +115,53 @@ body {
   background: var(--surface);
   cursor: pointer;
 }
-.page {
-  flex: 1;
-  padding: calc(16px + env(safe-area-inset-top)) var(--side);
-  color: var(--muted);
+.feed-status {
+  scroll-snap-align: start;
 }
-.page .wordmark {
+.feed-end-title {
+  margin: 0;
   color: var(--text);
+  font-size: 20px;
+  font-weight: 650;
+}
+.feed-end .btn {
+  margin-top: 12px;
+}
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.topbar-title {
+  padding-bottom: 10px;
+}
+/* Notices: offline banner above the tab bar, toast floating over it */
+.offline-banner {
+  flex: none;
+  margin: 0;
+  padding: 8px var(--side);
+  background: var(--alert);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+.toast-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.toast {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
 }
 @media (prefers-reduced-motion: reduce) {
   * {

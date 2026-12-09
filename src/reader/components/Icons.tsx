@@ -1,6 +1,6 @@
 // Inline stroke icons (24 px grid, currentColor). No icon dependency.
 import type { ComponentChildren } from 'preact';
-type P = { size?: number };
+type P = { size?: number; filled?: boolean };
 
 const svg = (size: number, d: ComponentChildren) => (
   <svg
@@ -18,7 +18,8 @@ const svg = (size: number, d: ComponentChildren) => (
   </svg>
 );
 
-export const BookmarkIcon = ({ size = 20 }: P) => svg(size, <path d="M6 3h12v18l-6-4-6 4z" />);
+export const BookmarkIcon = ({ size = 20, filled }: P) =>
+  svg(size, <path d="M6 3h12v18l-6-4-6 4z" fill={filled ? 'currentColor' : 'none'} />);
 
 export const ShareIcon = ({ size = 20 }: P) =>
   svg(size, <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />);

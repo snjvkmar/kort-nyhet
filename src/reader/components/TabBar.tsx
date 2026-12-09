@@ -11,7 +11,7 @@ const tabs = [
 export function TabBar() {
   const { path } = useLocation();
   const current = (href: string) =>
-    href === '/' ? path === '/' || path.startsWith('/k/') : path.startsWith(href);
+    href === '/' ? path === '/' || path.startsWith('/k/') || path.startsWith('/c/') : path.startsWith(href);
   return (
     <nav class="tabbar" aria-label={strings.tabsLabel}>
       {tabs.map(({ href, label, Icon }) => (

@@ -1,0 +1,88 @@
+/* Mer page. Tokens live in src/shared/theme.css. */
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: calc(16px + env(safe-area-inset-top)) var(--side) 24px;
+}
+.more .page-title {
+  margin-bottom: 16px;
+}
+.panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.panel p,
+.panel ol {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.panel ol {
+  padding-left: 20px;
+}
+.segmented {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.segmented + .segmented {
+  margin-top: 16px;
+}
+.segmented legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.segmented-row {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.segment {
+  flex: 1;
+  position: relative;
+}
+.segment + .segment {
+  border-left: 1px solid var(--line);
+}
+.segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segment span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.segment input:checked + span {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+}
+.segment input:focus-visible + span {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+.more-mark {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 0;
+  color: var(--muted);
+}

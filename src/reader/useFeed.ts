@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
-import { fetchFeed, imageUrl, type Card } from './api';
+import { strings } from '../shared/strings';
+import { fetchCard, fetchFeed, imageUrl, type Card } from './api';
+import { showToast } from './toast';
 
 /** Fetch the next page when this many cards (or fewer) remain after the current one. */
 const PREFETCH_REMAINING = 5;
@@ -15,8 +17,17 @@ type State = {
 
 const initial: State = { items: [], cursor: null, done: false, loading: true, error: false };
 
-/** Paged feed for one category (undefined = "For deg"). Call `seen(i)` when card i is on screen. */
-export function useFeed(category: string | undefined) {
+/** Appends cards whose id is not already in the list (a shared lead card can reappear in a later page). */
+const merge = (a: Card[], b: Card[]) => {
+  const ids = new Set(a.map((c) => c.id));
+  return [...a, ...b.filter((c) => !ids.has(c.id))];
+};
+
+/**
+ * Paged feed for one category (undefined = "For deg"). With `startId` (/c/:id) that card comes first.
+ * Call `seen(i)` when card i is on screen.
+ */
+export function useFeed(category: string | undefined, startId?: string) {
   const [state, setState] = useState<State>(initial);
   const [generation, setGeneration] = useState(0);
   const inFlight = useRef<AbortController | null>(null);
@@ -31,10 +42,13 @@ export function useFeed(category: string | undefined) {
       const ctrl = new AbortController();
       inFlight.current = ctrl;
       setState((p) => (reset ? initial : { ...p, loading: true, error: false }));
-      fetchFeed({ category, cursor: reset ? null : s.cursor }, ctrl.signal)
-        .then((page) => {
+      const lead =
+        reset && startId ? fetchCard(startId, ctrl.signal).catch(() => null) : Promise.resolve(null);
+      Promise.all([lead, fetchFeed({ category, cursor: reset ? null : s.cursor }, ctrl.signal)])
+        .then(([first, page]) => {
+          if (reset && startId && !first && !ctrl.signal.aborted) showToast(strings.cardNotFound, 4000);
           setState((p) => ({
-            items: reset ? page.items : [...p.items, ...page.items],
+            items: merge(reset ? (first ? [first] : []) : p.items, page.items),
             cursor: page.nextCursor,
             done: !page.nextCursor,
             loading: false,
@@ -49,7 +63,7 @@ export function useFeed(category: string | undefined) {
           if (inFlight.current === ctrl) inFlight.current = null;
         });
     },
-    [category],
+    [category, startId],
   );
 
   useEffect(() => {
@@ -71,7 +85,7 @@ export function useFeed(category: string | undefined) {
   return {
     ...state,
     seen,
-    retry: () => load(false),
+    retry: () => load(!stateRef.current.items.length),
     refresh: () => setGeneration((g) => g + 1),
   };
 }

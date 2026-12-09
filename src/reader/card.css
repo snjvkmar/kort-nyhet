@@ -109,3 +109,19 @@
   flex: none;
   color: var(--accent);
 }
+
+/* Large text (Mer > Tekststørrelse) */
+:root[data-text='large'] .card-headline {
+  font-size: 25px;
+  line-height: 31px;
+}
+:root[data-text='large'] .card-summary {
+  font-size: 19px;
+  line-height: 29px;
+}
+:root[data-text='large'] .card-meta {
+  font-size: 14px;
+}
+.icon-btn[aria-pressed='true'] {
+  background: var(--accent);
+}

@@ -4,11 +4,18 @@ import { LocationProvider, Route, Router, useLocation, useRoute } from 'preact-i
 import '../shared/theme.css';
 import './reader.css';
 import './card.css';
+import './more.css';
 import { strings } from '../shared/strings';
 import { fetchCategories, type Category } from './api';
 import { CategorySlider } from './components/CategorySlider';
 import { Feed } from './components/Feed';
 import { TabBar } from './components/TabBar';
+import { MorePage } from './pages/MorePage';
+import { SavedPage } from './pages/SavedPage';
+import { applyPrefs, loadPrefs } from './prefs';
+import { useOnline, useToast } from './toast';
+
+applyPrefs(loadPrefs());
 
 const Categories = createContext<Category[]>([]);
 
@@ -17,10 +24,11 @@ function FeedPage() {
   const { params } = useRoute();
   const { route } = useLocation();
   const active = params.slug as string | undefined;
+  const startId = params.id as string | undefined;
   const [refreshKey, setRefreshKey] = useState(0);
 
   const select = (slug: string | undefined) => {
-    if (slug === active) setRefreshKey((k) => k + 1);
+    if (slug === active && !startId) setRefreshKey((k) => k + 1);
     else route(slug ? `/k/${slug}` : '/');
   };
 
@@ -33,19 +41,30 @@ function FeedPage() {
         <CategorySlider categories={categories} active={active} onSelect={select} />
       </header>
       <main class="feed-wrap">
-        <Feed category={active} categories={categories} refreshKey={refreshKey} />
+        <Feed category={active} startId={startId} categories={categories} refreshKey={refreshKey} />
       </main>
     </>
   );
 }
 
-// Filled in by prompt 5.
-function Placeholder() {
+function Saved() {
+  return <SavedPage categories={useContext(Categories)} />;
+}
+
+function Notices() {
+  const online = useOnline();
+  const toast = useToast();
   return (
-    <main class="page">
-      <span class="wordmark">{strings.appName}</span>
-      <p>{strings.comingSoon}</p>
-    </main>
+    <>
+      {!online && (
+        <p class="offline-banner" role="status">
+          {strings.offline}
+        </p>
+      )}
+      <div class="toast-region" aria-live="polite">
+        {toast && <p class="toast">{toast}</p>}
+      </div>
+    </>
   );
 }
 
@@ -62,10 +81,12 @@ function App() {
         <Router>
           <Route path="/" component={FeedPage} />
           <Route path="/k/:slug" component={FeedPage} />
-          <Route path="/lagret" component={Placeholder} />
-          <Route path="/mer" component={Placeholder} />
+          <Route path="/c/:id" component={FeedPage} />
+          <Route path="/lagret" component={Saved} />
+          <Route path="/mer" component={MorePage} />
           <Route default component={FeedPage} />
         </Router>
+        <Notices />
         <TabBar />
       </div>
     </LocationProvider>

@@ -17,6 +17,8 @@ export function fetchFeed(opts: { category?: string; cursor?: string | null }, s
   return getJson<FeedResponse>(`/api/feed${qs ? `?${qs}` : ''}`, signal);
 }
 
+export const fetchCard = (id: string, signal?: AbortSignal) => getJson<Card>(`/api/cards/${encodeURIComponent(id)}`, signal);
+
 export const imageUrl = (key: string) => `/img/${key.split('/').map(encodeURIComponent).join('/')}`;
 
 export type { Card, Category };
