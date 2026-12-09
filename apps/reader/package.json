@@ -1,0 +1,23 @@
+{
+  "name": "@kort-nyhet/reader",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Reader Worker kort-nyhet: reader PWA, public API and /img.",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite build && vite preview",
+    "deploy": "CLOUDFLARE_ENV=production vite build && wrangler deploy",
+    "types": "wrangler types",
+    "test": "vitest run",
+    "size": "node ../../scripts/bundle-report.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to ../../.wrangler/state",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --env production",
+    "db:seed:local": "wrangler d1 execute DB --local --persist-to ../../.wrangler/state --file=../../seed/dev.sql",
+    "icons": "pwa-assets-generator && rm -f public/pwa-64x64.png"
+  },
+  "dependencies": {
+    "@kort-nyhet/shared": "*"
+  }
+}

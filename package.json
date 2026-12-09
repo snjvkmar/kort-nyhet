@@ -4,17 +4,15 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "size": "node scripts/bundle-report.mjs",
-    "preview": "npm run build && vite preview",
-    "deploy": "npm run build && wrangler deploy",
-    "typecheck": "wrangler types && tsc -b",
-    "test": "vitest run",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
-    "db:seed:local": "wrangler d1 execute DB --local --file=seed/dev.sql",
-    "icons": "pwa-assets-generator && rm -f public/pwa-64x64.png"
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run types --workspaces --if-present && tsc -b",
+    "test": "npm test --workspaces --if-present",
+    "deploy": "npm run deploy -w apps/reader && npm run deploy -w apps/admin",
+    "size": "npm run size --workspaces --if-present",
+    "db:migrate:local": "npm run db:migrate:local -w apps/reader",
+    "db:migrate:remote": "npm run db:migrate:remote -w apps/reader",
+    "db:seed:local": "npm run db:seed:local -w apps/reader"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -36,5 +34,9 @@
     "vitest": "^5.1.2",
     "workbox-window": "^7.4.1",
     "wrangler": "^4.172.1"
-  }
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
 }

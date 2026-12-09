@@ -1,0 +1,55 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Admin Worker: admin SPA and /api/admin/*, plus /img/* for the editor preview.
+  // In production the whole workers.dev address sits behind Cloudflare Access.
+  "name": "kort-nyhet-admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/img/*"]
+  },
+  // Top level = local dev and tests. The real database_id goes in env.production below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kort-nyhet",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kort-nyhet-images" }],
+  // DEV_EDITOR_EMAIL lives only in apps/admin/.dev.vars (see .dev.vars.example), never here.
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "ACCESS_TEAM_DOMAIN": "REPLACE_ME.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_ME"
+  },
+  "observability": { "enabled": true },
+  "env": {
+    // Built with CLOUDFLARE_ENV=production (npm run deploy). Bindings are not inherited, so they repeat here.
+    "production": {
+      "name": "kort-nyhet-admin",
+      "workers_dev": true,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "kort-nyhet",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kort-nyhet-images" }],
+      // From the Access application (DEPLOY.md step 7). Until set, /api/admin/* answers 401.
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ACCESS_TEAM_DOMAIN": "REPLACE_ME.cloudflareaccess.com",
+        "ACCESS_AUD": "REPLACE_ME"
+      }
+    }
+  }
+}

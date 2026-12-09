@@ -1,10 +1,12 @@
 # kort nyhet
 
 Short news cards for mobile, in Norwegian (nb-NO). Readers swipe through one card per screen
-and open the full story at the publisher. Editors write and publish cards in `/admin`.
+and open the full story at the publisher. Editors write and publish cards in the admin app.
 
-One Cloudflare Worker serves everything: the reader PWA, the admin SPA, the Hono API (`/api/*`)
-and images from R2 (`/img/*`). Data lives in D1. See `CLAUDE.md` for the full spec and
+Two Cloudflare Workers in one npm workspace share a D1 database and an R2 bucket:
+`apps/reader` (Worker `kort-nyhet`: reader PWA, public API, images at `/img/*`) and
+`apps/admin` (Worker `kort-nyhet-admin`: admin SPA and `/api/admin/*`, behind Cloudflare Access).
+Shared code lives in `packages/shared`. See `CLAUDE.md` for the full spec and
 `PROGRESS.md` for what each build step added.
 
 ## Requirements
@@ -16,7 +18,7 @@ and images from R2 (`/img/*`). Data lives in D1. See `CLAUDE.md` for the full sp
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars    # dev login bypass for /admin on localhost
+cp apps/admin/.dev.vars.example apps/admin/.dev.vars   # dev login bypass for the admin on localhost
 npm run db:migrate:local          # create the local D1 tables
 npm run db:seed:local             # 6 categories, 20 demo cards, dev@example.com as admin
 ```
@@ -24,42 +26,32 @@ npm run db:seed:local             # 6 categories, 20 demo cards, dev@example.com
 ## Develop
 
 ```sh
-npm run dev          # http://localhost:5173 (reader) and http://localhost:5173/admin
-npm test             # Vitest in the Workers runtime (D1 + R2 in memory)
-npm run typecheck    # wrangler types, then tsc for worker, app and config
-npm run preview      # production build served locally, with the service worker
-npm run size         # production build, then the largest modules in each JS chunk
+npm run dev          # reader http://localhost:5173, admin http://localhost:5174 (same local D1/R2)
+npm test             # Vitest in the Workers runtime, one suite per app
+npm run typecheck    # wrangler types in each app, then tsc for workers, apps and configs
+npm run build        # production bundles of both apps (dev config)
+npm run size         # largest modules in each JS chunk, per app
+npm run preview -w apps/reader   # reader build with the service worker on :4173
 ```
 
-In dev, `/api/admin/*` skips Cloudflare Access when `ENVIRONMENT=dev`, `DEV_EDITOR_EMAIL` is set
-in `.dev.vars` and the request comes from localhost. The service worker only runs in
-`npm run preview` and production, not in `npm run dev`. Changed `wrangler.jsonc`? Run
-`npm run typecheck` to regenerate `worker-configuration.d.ts`, and don't commit the
+Both Workers keep local state in `.wrangler/state` at the root, so a card saved in the admin
+shows in the reader. In dev, `/api/admin/*` skips Cloudflare Access when `ENVIRONMENT=dev`,
+`DEV_EDITOR_EMAIL` is set in `apps/admin/.dev.vars` and the request comes from localhost. The
+service worker only runs in preview and production. Changed a `wrangler.jsonc`? Run
+`npm run typecheck` to regenerate that app's `worker-configuration.d.ts`, and don't commit the
 `DEV_EDITOR_EMAIL` line it adds when `.dev.vars` exists.
 
 ## Deploy
 
-Check the current Cloudflare docs before running these; nothing here is automated.
-
-1. `npx wrangler login`
-2. Create the resources and put the D1 `database_id` into `wrangler.jsonc`:
-   `npx wrangler d1 create kort-nyhet` and `npx wrangler r2 bucket create kort-nyhet-images`
-3. In `wrangler.jsonc` set `ENVIRONMENT` to `production`, and `ACCESS_TEAM_DOMAIN` and
-   `ACCESS_AUD` from a Cloudflare Access self-hosted application that covers
-   `kortnyhet.no/admin*` and `kortnyhet.no/api/admin/*`.
-4. `npm run db:migrate:remote` (do not run the dev seed against production)
-5. Add the first admin:
-   `npx wrangler d1 execute DB --remote --command "INSERT INTO editors (email, role) VALUES ('you@example.com', 'admin')"`
-6. `npm run deploy` (builds, then `wrangler deploy`)
-7. Attach the custom domain `kortnyhet.no` to the Worker and redirect `www.kortnyhet.no` to it.
+See [DEPLOY.md](DEPLOY.md): first deploy to workers.dev, Cloudflare Access for the admin, the
+GitHub Actions workflow, and adding a domain later.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `src/reader` | Reader PWA (`index.html`) |
-| `src/admin` | Admin SPA (`admin/index.html`) |
-| `src/worker` | Hono API, Access middleware, D1 queries |
-| `src/shared` | Types, zod schemas, `strings.ts` (all UI text), `theme.css` |
-| `migrations`, `seed` | D1 schema and dev data |
-| `test` | Vitest suites |
+| `apps/reader` | Reader Worker: PWA (`src`), public API (`worker`), tests, `wrangler.jsonc` |
+| `apps/admin` | Admin Worker: SPA (`src`), admin API and Access middleware (`worker`), tests |
+| `packages/shared` | Schemas, `strings.ts` (all UI text), `theme.css`, D1 feed queries, the news card |
+| `migrations`, `seed` | D1 schema (used by both Workers) and dev data |
+| `scripts` | `dev.mjs` (starts both Workers), `bundle-report.mjs` |

@@ -1,0 +1,24 @@
+{
+  "name": "@kort-nyhet/shared",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Code used by both Workers: schemas, strings, theme, D1 queries and the news card component. Source only, no build step.",
+  "exports": {
+    "./schema": "./src/schema.ts",
+    "./admin-schema": "./src/admin-schema.ts",
+    "./strings": "./src/strings.ts",
+    "./theme.css": "./src/theme.css",
+    "./db": "./src/worker/db.ts",
+    "./http": "./src/worker/http.ts",
+    "./card/NewsCard": "./src/card/NewsCard.tsx",
+    "./card/Icons": "./src/card/Icons.tsx",
+    "./card/card.css": "./src/card/card.css",
+    "./card/api": "./src/card/api.ts",
+    "./card/saved": "./src/card/saved.ts",
+    "./card/share": "./src/card/share.ts",
+    "./card/store": "./src/card/store.ts",
+    "./card/time": "./src/card/time.ts",
+    "./card/toast": "./src/card/toast.ts"
+  }
+}

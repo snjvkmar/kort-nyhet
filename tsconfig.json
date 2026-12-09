@@ -1,8 +1,11 @@
 {
   "files": [],
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.worker.json" },
-    { "path": "./tsconfig.node.json" }
+    { "path": "./apps/reader/tsconfig.app.json" },
+    { "path": "./apps/reader/tsconfig.worker.json" },
+    { "path": "./apps/reader/tsconfig.node.json" },
+    { "path": "./apps/admin/tsconfig.app.json" },
+    { "path": "./apps/admin/tsconfig.worker.json" },
+    { "path": "./apps/admin/tsconfig.node.json" }
   ]
 }

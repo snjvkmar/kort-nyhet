@@ -1,0 +1,44 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Reader Worker: reader PWA, public API (/api/*) and images (/img/*). No login.
+  "name": "kort-nyhet",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/img/*"]
+  },
+  // Top level = local dev and tests. The real database_id goes in env.production below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kort-nyhet",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kort-nyhet-images" }],
+  "vars": { "ENVIRONMENT": "dev" },
+  "observability": { "enabled": true },
+  "env": {
+    // Built with CLOUDFLARE_ENV=production (npm run deploy). Bindings are not inherited, so they repeat here.
+    "production": {
+      "name": "kort-nyhet",
+      "workers_dev": true,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "kort-nyhet",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kort-nyhet-images" }],
+      "vars": { "ENVIRONMENT": "production" }
+    }
+  }
+}
