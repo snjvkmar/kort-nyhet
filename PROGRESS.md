@@ -32,3 +32,9 @@
 - Precache reader shell only (admin entry and admin-* chunks ignored); index.html is precached as / because Workers assets redirect /index.html. Feed/categories NetworkFirst 3 s, /img CacheFirst; fallback denylist /admin, /api/, /img/. A small Vite plugin strips the manifest link from admin HTML.
 - src/reader/pwa.tsx: registerType prompt with "Ny versjon / Oppdater" toast, beforeinstallprompt captured and an install chip after the 5th distinct card (dismiss remembered). iOS meta tags and apple-touch-icon in index.html.
 - Checked on a production build (vite preview, Chromium): /admin registers no SW and has no manifest, offline reload shows the cached feed, update toast reloads into the new build. 32 tests pass; screenshots in screenshots/prompt-6. Seed has no images, so /img caching was not exercised.
+
+## 7. Admin auth (2026-12-09)
+- src/worker/middleware/access.ts: verifies Cf-Access-Jwt-Assertion with jose (added as planned; remote JWKS from https://{team}/cdn-cgi/access/certs, cached per isolate), issuer, AUD and RS256; email claim lowercased and matched case-insensitively in editors. 401 {error:"unauthorized"}, 403 {error:"forbidden"}; requireAdmin() for admin-only routes. Admin responses are Cache-Control private, no-store.
+- Dev bypass needs ENVIRONMENT=dev, DEV_EDITOR_EMAIL and a localhost host. DEV_EDITOR_EMAIL lives only in .dev.vars (see .dev.vars.example), never wrangler.jsonc, so a deploy cannot carry it.
+- src/worker/routes/admin.ts mounted at /api/admin with GET /me. ACCESS_TEAM_DOMAIN and ACCESS_AUD are REPLACE_ME placeholders in wrangler.jsonc; while unset every token is rejected (401).
+- test/admin-access.test.ts signs tokens with a local RSA key and serves its JWKS through a fetch spy; 17 new tests, 49 pass. Checked /api/admin/me in vite dev with the bypass.

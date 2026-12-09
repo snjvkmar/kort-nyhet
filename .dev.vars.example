@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development (never committed, never deployed).
+# Skips Cloudflare Access for /api/admin/* on localhost when ENVIRONMENT=dev.
+# The email must exist in the editors table (seed/dev.sql adds dev@example.com as admin).
+DEV_EDITOR_EMAIL=dev@example.com

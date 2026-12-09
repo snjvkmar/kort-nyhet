@@ -17,6 +17,12 @@
     }
   ],
   "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kort-nyhet-images" }],
-  "vars": { "ENVIRONMENT": "dev" },
+  "vars": {
+    "ENVIRONMENT": "dev",
+    // Cloudflare Access: team domain (e.g. "kortnyhet.cloudflareaccess.com") and the
+    // Access application's AUD tag. Placeholders until prompt 13.
+    "ACCESS_TEAM_DOMAIN": "REPLACE_ME.cloudflareaccess.com",
+    "ACCESS_AUD": "REPLACE_ME"
+  },
   "observability": { "enabled": true }
 }

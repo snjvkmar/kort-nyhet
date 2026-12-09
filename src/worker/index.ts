@@ -1,10 +1,12 @@
 import { Hono } from 'hono';
+import { adminRoutes } from './routes/admin';
 import { jsonError, publicRoutes } from './routes/public';
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.get('/api/health', (c) => c.json({ ok: true }));
 app.route('/', publicRoutes);
+app.route('/api/admin', adminRoutes);
 
 const isNavigation = (req: Request) =>
   req.method === 'GET' &&
