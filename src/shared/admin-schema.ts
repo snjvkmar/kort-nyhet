@@ -40,6 +40,7 @@ export const AuditEntry = z.object({
   email: z.string(),
   action: z.string(),
   card_id: z.string().nullable(),
+  headline: z.string().nullable(),
 });
 
 export const UPLOAD_MAX_BYTES = 2 * 1024 * 1024;

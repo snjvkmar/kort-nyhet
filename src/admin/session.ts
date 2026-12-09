@@ -4,8 +4,8 @@ import type { Category } from '../shared/schema';
 
 export type Me = { email: string; role: 'editor' | 'admin' };
 
-/** The signed-in editor and the category list, loaded once by the shell. */
-export type Session = { me: Me; categories: Category[] };
+/** The signed-in editor and the category list, loaded once by the shell; the Kategorier page keeps the list fresh. */
+export type Session = { me: Me; categories: Category[]; setCategories: (c: Category[]) => void };
 
 export const SessionContext = createContext<Session | null>(null);
 

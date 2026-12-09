@@ -87,6 +87,15 @@ describe('audit', () => {
     const one = (await (await api(ADMIN, 'GET', '/audit?card_id=C1')).json()) as Items<{ action: string }>;
     expect(one.items.map((r) => r.action)).toEqual(['a0']);
   });
+
+  it('adds the card headline, or null once the card is deleted', async () => {
+    const card = (await (await api(ADMIN, 'POST', '/cards', draft)).json()) as { id: string };
+    type Row = { action: string; card_id: string | null; headline: string | null };
+    const rows = async () => ((await (await api(ADMIN, 'GET', '/audit')).json()) as Items<Row>).items;
+    expect((await rows())[0]).toMatchObject({ action: 'card.create', card_id: card.id, headline: draft.headline });
+    await api(ADMIN, 'DELETE', `/cards/${card.id}`);
+    expect((await rows()).map((r) => r.headline)).toEqual([null, null]);
+  });
 });
 
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0];

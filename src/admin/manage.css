@@ -1,0 +1,64 @@
+/* Kategorier, Redaktører and Aktivitet pages. Tables reuse .cards from admin-table.css. */
+.page-hint {
+  margin: -4px 0 16px;
+  color: var(--muted);
+  max-width: 640px;
+}
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 16px 0;
+}
+.manage input,
+.manage select {
+  min-height: 36px;
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 120px;
+}
+.manage .order {
+  width: 1%;
+}
+.btn-icon {
+  min-width: 32px;
+  padding: 0;
+}
+.order .btn + .btn {
+  margin-left: 4px;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+}
+.manage tr.inactive td:not(:nth-child(4)) {
+  opacity: 0.55;
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.manage .switch input {
+  width: 18px;
+  min-width: 0;
+  min-height: 0;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.badge-you {
+  margin-left: 8px;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

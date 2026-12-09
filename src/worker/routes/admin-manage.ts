@@ -154,12 +154,14 @@ adminManage.delete('/editors/:email', async (c) => {
   return c.body(null, 204);
 });
 
-/** Last 200 audit rows, newest first; ?card_id= narrows to one card. */
+/** Last 200 audit rows, newest first, with the card's current headline (null once deleted); ?card_id= narrows to one card. */
+const AUDIT_SQL = `SELECT a.id, a.at, a.email, a.action, a.card_id, c.headline
+  FROM audit_log a LEFT JOIN cards c ON c.id = a.card_id`;
 adminManage.get('/audit', async (c) => {
   const cardId = c.req.query('card_id');
   const stmt = cardId
-    ? c.env.DB.prepare('SELECT id, at, email, action, card_id FROM audit_log WHERE card_id = ? ORDER BY id DESC LIMIT 200').bind(cardId)
-    : c.env.DB.prepare('SELECT id, at, email, action, card_id FROM audit_log ORDER BY id DESC LIMIT 200');
+    ? c.env.DB.prepare(`${AUDIT_SQL} WHERE a.card_id = ? ORDER BY a.id DESC LIMIT 200`).bind(cardId)
+    : c.env.DB.prepare(`${AUDIT_SQL} ORDER BY a.id DESC LIMIT 200`);
   const { results } = await stmt.all();
   return c.json({ items: results });
 });

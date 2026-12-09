@@ -56,3 +56,9 @@
 - Image: file → 16:9 crop on a canvas with a position slider → max 1200 px wide → WebP 0.82 (JPEG 0.82 fallback where the browser cannot encode WebP) → POST /api/admin/uploads (api() now takes a FormData).
 - Buttons: Lagre utkast/endringer, Publiser nå, Planlegg (datetime-local in Europe/Oslo, stored UTC; editor/oslo.ts handles DST). New cards redirect to their /:id after the first save. Unsaved changes: beforeunload prompt plus a confirm on in-app links (browser back is not guarded).
 - Live preview renders the reader NewsCard in a 375×720 frame, made inert so save/share do nothing. 8 new tests (89 pass); checked in Chromium on vite dev, screenshots in project files screenshots/prompt-10.
+
+## 11. Categories, editors, activity (2026-12-09)
+- /admin/kategorier: inline name and slug per row (Lagre when changed), active switch (optimistic, reverts on error), up/down reorder via POST /categories/reorder, add form with slug made from the name (æøå → ae/o/a). Changes update the shell's session category list, so the card form sees them at once; readers see them within the 30 s cache.
+- /admin/redaktorer: add email + role (validated with the shared EditorInput schema), role select per row, Fjern with the <dialog> confirm. Your own row is marked "deg" and locked, matching the API's cannot_change_self.
+- /admin/aktivitet: last 200 audit rows, Oslo time, email, nb-NO action text (src/admin/manage.ts, pure) and a link to the card. GET /api/admin/audit now LEFT JOINs cards for the current headline (null once deleted → "slettet kort").
+- All three pages are wrapped in AdminOnly (API enforces 403 too). strings.ts is now ~235 lines, kept as one file as CLAUDE.md asks. 5 new tests (94 pass); checked in Chromium on vite dev, screenshots in project files screenshots/prompt-11.
