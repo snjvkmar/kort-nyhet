@@ -61,6 +61,15 @@ current one. Run all commands from the repository root after `npm install`.
      email and role `admin`.
    - Create a category and a card in the admin, publish it, and the reader shows it within 30 s.
 
+## Demo content (optional)
+
+To fill the live app with 24 Norwegian example cards (3 shared illustrations we drew ourselves),
+run `npm run demo:add` after step 6. It adds the six standard categories if they are missing,
+uploads the images to R2 under `demo/` and publishes the cards (marked `created_by = 'demo'`).
+Running it again replaces the demo cards instead of doubling them. `npm run demo:remove` deletes
+only the demo cards and images; your own cards and the categories stay. Locally the same works
+with `npm run demo:add:local` and `npm run demo:remove:local`. No editor rows are added.
+
 ## Automatic deploys from GitHub (optional)
 
 `.github/workflows/ci.yml` runs typecheck and tests on every pull request and push. On `main`

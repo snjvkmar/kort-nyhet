@@ -74,3 +74,8 @@
 - Each wrangler.jsonc: workers_dev true, preview_urls false, SPA assets, run_worker_first /api/* and /img/*, same DB/IMAGES bindings, migrations at the root; env.production (ENVIRONMENT=production; Access vars on the admin only) is picked with CLOUDFLARE_ENV=production at build. Reader PWA lost its /admin exclusions; admin logout link uses target="_top" so the router lets it through.
 - npm run dev starts reader :5173, then admin :5174 once the reader answers (starting both at once hit "database is locked" on the shared .wrangler/state). Checked in Chromium: admin list, editor preview and a card created in the admin showing in the reader API.
 - Admin tests check reader visibility through the shared getFeed/getCard instead of the reader's HTTP entry. 94 tests pass (reader 32, admin 62). DEPLOY.md and .github/workflows/ci.yml added (deploy job skips until Cloudflare secrets exist); nothing was created on Cloudflare.
+
+## Demo content (2026-12-09)
+- seed/demo: 24 Norwegian demo cards (4 per category) in cards.json, sharing 3 own flat illustrations (fjord, nordlys, diagram; 90 KB total) drawn by make_images.py (Pillow, only needed to redraw).
+- scripts/demo.mjs via npm run demo:add / demo:remove (live, --remote --env production) and :local variants. Uploads images to R2 demo/*, inserts categories with INSERT OR IGNORE, cards marked created_by='demo', re-runnable. Remove deletes only demo cards and images, keeps categories. No editor rows.
+- Checked locally: add, re-add (still 24), reader shows images, remove empties the feed and /img/demo/* 404s. DEPLOY.md has a short section. No TS changes; typecheck and 94 tests pass.

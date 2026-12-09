@@ -12,7 +12,11 @@
     "size": "npm run size --workspaces --if-present",
     "db:migrate:local": "npm run db:migrate:local -w apps/reader",
     "db:migrate:remote": "npm run db:migrate:remote -w apps/reader",
-    "db:seed:local": "npm run db:seed:local -w apps/reader"
+    "db:seed:local": "npm run db:seed:local -w apps/reader",
+    "demo:add": "node scripts/demo.mjs add",
+    "demo:remove": "node scripts/demo.mjs remove",
+    "demo:add:local": "node scripts/demo.mjs add --local",
+    "demo:remove:local": "node scripts/demo.mjs remove --local"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

@@ -21,6 +21,7 @@ npm install
 cp apps/admin/.dev.vars.example apps/admin/.dev.vars   # dev login bypass for the admin on localhost
 npm run db:migrate:local          # create the local D1 tables
 npm run db:seed:local             # 6 categories, 20 demo cards, dev@example.com as admin
+npm run demo:add:local            # optional: 24 demo cards with images (demo:remove:local undoes)
 ```
 
 ## Develop
