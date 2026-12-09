@@ -1,0 +1,130 @@
+/* Reader layout. Tokens live in src/shared/theme.css. */
+:root {
+  --side: max(var(--pad), env(safe-area-inset-left), env(safe-area-inset-right));
+  --tabbar-h: 56px;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* Top: wordmark + category slider */
+.topbar {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-brand {
+  padding: 10px var(--side) 2px;
+}
+.slider {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 0 var(--side);
+  scrollbar-width: none;
+}
+.slider::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  flex: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* Feed: one card per screen */
+.feed-wrap {
+  flex: 1;
+  min-height: 0;
+}
+.feed {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.feed::-webkit-scrollbar {
+  display: none;
+}
+/* Tab bar */
+.tabbar {
+  flex: none;
+  display: flex;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tabbar-h);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.tab[aria-current='page'] {
+  color: var(--accent);
+}
+
+/* States */
+.feed-status {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: var(--side);
+  color: var(--muted);
+  text-align: center;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.page {
+  flex: 1;
+  padding: calc(16px + env(safe-area-inset-top)) var(--side);
+  color: var(--muted);
+}
+.page .wordmark {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

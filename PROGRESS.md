@@ -14,3 +14,9 @@
 - src/worker/routes/public.ts: /api/categories ({items}), /api/feed (zod FeedQuery, {items, nextCursor}), /api/cards/:id (404 unless visible), /img/:key (R2 stream, keys may contain slashes, immutable 1-year cache).
 - Categories and feed cached 30 s in caches.default keyed by full URL; only 200s are cached. Bad query returns 400 {error:"invalid_query"}; unknown /api and /img paths and errors return JSON {error}.
 - FeedResponse field renamed cards -> items to match the plan. test/public-api.test.ts adds 17 tests; 26 pass in total.
+
+## 4. Reader feed (2026-12-09)
+- src/reader: preact-iso routes / and /k/:slug (plus /lagret and /mer placeholders for prompt 5); CategorySlider, Feed (scroll-snap y mandatory), NewsCard, BottomBar, TabBar; useFeed pages /api/feed when 5 cards remain and preloads the next 3 images; arrow keys move one card.
+- Cards fill the space between header and tab bar (100dvh flex layout) rather than calc(100dvh - tab bar), so the sticky slider never covers a card.
+- src/shared/theme.css holds the tokens, dark via prefers-color-scheme; Inter latin variable woff2 self-hosted from @fontsource-variable/inter (added: npm package for the font file, no runtime code).
+- Cards without image get a category-colour block. Save/share buttons render but are wired in prompt 5. test/time.test.ts adds 2 tests; 28 pass.
