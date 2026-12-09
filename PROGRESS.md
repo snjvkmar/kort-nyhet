@@ -38,3 +38,9 @@
 - Dev bypass needs ENVIRONMENT=dev, DEV_EDITOR_EMAIL and a localhost host. DEV_EDITOR_EMAIL lives only in .dev.vars (see .dev.vars.example), never wrangler.jsonc, so a deploy cannot carry it.
 - src/worker/routes/admin.ts mounted at /api/admin with GET /me. ACCESS_TEAM_DOMAIN and ACCESS_AUD are REPLACE_ME placeholders in wrangler.jsonc; while unset every token is rejected (401).
 - test/admin-access.test.ts signs tokens with a local RSA key and serves its JWKS through a fetch spy; 17 new tests, 49 pass. Checked /api/admin/me in vite dev with the bypass.
+
+## 8. Admin API (2026-12-09)
+- Routes split under src/worker/routes: admin-cards (list with status draft|scheduled|published|archived, category, q, ULID cursor; get, create as draft, partial PUT, delete, publish with optional published_at, unpublish), admin-uploads, admin-manage (categories CRUD + reorder, editors CRUD, GET /audit last 200, ?card_id= filter). Request/response schemas in src/shared/admin-schema.ts; CardFields split out of CardInput.
+- Editors delete drafts only, admins any card. GET /categories is open to editors (card form needs it); other category, editor and audit routes need requireAdmin. Admins cannot demote or remove themselves. Category with cards cannot be deleted (409, deactivate instead).
+- Every write runs its audit_log row in the same D1 batch. Uploads: field "file", <= 2 MB, webp/jpeg/png checked by magic bytes, key yyyy/mm/{ulid}.ext, no new dependency (small ULID helper in src/worker/ulid.ts).
+- Publish/unpublish reach readers within the 30 s feed cache. Bad bodies return 400 {error:"invalid_body", issues:[{path,message}]}. 29 new tests (dev bypass on localhost), 78 pass.

@@ -17,8 +17,8 @@ export const Category = z.object({
 
 const optionalText = (max: number) => z.string().trim().max(max).nullable().optional();
 
-/** What an editor sends when creating or updating a card. */
-export const CardInput = z.object({
+/** Card fields an editor writes (status and timing go through publish/unpublish). */
+export const CardFields = z.object({
   category_id: z.number().int().positive(),
   headline: z.string().trim().min(1).max(100),
   summary: z.string().trim().min(1).max(400),
@@ -28,6 +28,10 @@ export const CardInput = z.object({
   source_url: z.url({ protocol: /^https$/ }),
   teaser: optionalText(120),
   author: optionalText(80),
+});
+
+/** A full card as an editor or seed would describe it. */
+export const CardInput = CardFields.extend({
   status: CardStatus.default('draft'),
   published_at: isoUtc.nullable().optional(),
 });
@@ -67,6 +71,7 @@ export const FeedResponse = z.object({
 
 export type CardStatus = z.infer<typeof CardStatus>;
 export type Category = z.infer<typeof Category>;
+export type CardFields = z.infer<typeof CardFields>;
 export type CardInput = z.infer<typeof CardInput>;
 export type Card = z.infer<typeof Card>;
 export type FeedQuery = z.infer<typeof FeedQuery>;

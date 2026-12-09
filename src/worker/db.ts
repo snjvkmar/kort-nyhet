@@ -3,7 +3,7 @@ import { FEED_DEFAULT_LIMIT, FEED_MAX_LIMIT, type Card, type Category, type Feed
 /** Current time in the stored format (ISO UTC, second precision). */
 export const nowIso = (d = new Date()) => d.toISOString().slice(0, 19) + 'Z';
 
-const CARD_COLS = `c.id, c.category_id, c.headline, c.summary, c.image_key, c.image_alt, c.source_name,
+export const CARD_COLS = `c.id, c.category_id, c.headline, c.summary, c.image_key, c.image_alt, c.source_name,
   c.source_url, c.teaser, c.author, c.status, c.published_at, c.created_by, c.created_at, c.updated_at`;
 
 // Readers only see published cards whose time has come, in active categories.
