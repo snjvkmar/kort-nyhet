@@ -4,10 +4,12 @@ import { LocationProvider, Route, Router, useLocation } from 'preact-iso';
 import '../shared/theme.css';
 import './admin.css';
 import './admin-table.css';
+import './editor.css';
 import type { Category } from '../shared/schema';
 import { strings } from '../shared/strings';
 import { ApiError, api, errorMessage } from './api';
 import { Layout } from './components/Layout';
+import { CardEditorPage } from './pages/CardEditorPage';
 import { CardsPage } from './pages/CardsPage';
 import { Placeholder } from './pages/Placeholder';
 import { SessionContext, type Me, type Session } from './session';
@@ -40,7 +42,8 @@ function App() {
         <Layout>
           <Router>
             <Route path="/admin/kort" component={CardsPage} />
-            <Route path="/admin/kort/:id" component={Placeholder} />
+            <Route path="/admin/kort/ny" component={CardEditorPage} />
+            <Route path="/admin/kort/:id" component={CardEditorPage} />
             <Route path="/admin/kategorier" component={Placeholder} />
             <Route path="/admin/redaktorer" component={Placeholder} />
             <Route path="/admin/aktivitet" component={Placeholder} />

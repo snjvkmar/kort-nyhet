@@ -50,3 +50,9 @@
 - /admin/kort: table (headline, category, status badge incl. scheduled, published_at in Oslo time, author), status/category selects and 300 ms debounced search kept in the URL query, cursor "Last flere", row actions edit (links to /admin/kort/:id, built in prompt 10), publish/unpublish, delete via a native <dialog> confirm. Editors only see delete on drafts.
 - api.ts fetch wrapper maps {error} codes to nb-NO toasts (toast.tsx, stacked, errors stay 6 s). Unpublish keeps published_at (prompt 8 API), so drafts show "–" in the list.
 - test/admin-status.test.ts adds 3 tests (81 pass). Checked in Chromium on vite dev with the dev bypass; screenshots in project files screenshots/prompt-9.
+
+## 10. Card editor (2026-12-09)
+- /admin/kort/ny and /admin/kort/:id (CardEditorPage): category, headline /100, summary /400, image + alt text (required when there is an image), source, https URL, bottom-bar teaser, author. Validated with the shared CardCreate zod schema before sending; errors per field in nb-NO, first invalid field focused.
+- Image: file → 16:9 crop on a canvas with a position slider → max 1200 px wide → WebP 0.82 (JPEG 0.82 fallback where the browser cannot encode WebP) → POST /api/admin/uploads (api() now takes a FormData).
+- Buttons: Lagre utkast/endringer, Publiser nå, Planlegg (datetime-local in Europe/Oslo, stored UTC; editor/oslo.ts handles DST). New cards redirect to their /:id after the first save. Unsaved changes: beforeunload prompt plus a confirm on in-app links (browser back is not guarded).
+- Live preview renders the reader NewsCard in a 375×720 frame, made inert so save/share do nothing. 8 new tests (89 pass); checked in Chromium on vite dev, screenshots in project files screenshots/prompt-10.

@@ -14,7 +14,8 @@ export function errorMessage(code: string) {
   return t.errors[code] ?? t.errors.unknown;
 }
 
-type Opts = { method?: string; body?: unknown; quiet?: boolean };
+/** `form` sends multipart (uploads) instead of a JSON body. */
+type Opts = { method?: string; body?: unknown; form?: FormData; quiet?: boolean };
 
 /**
  * Fetch an /api/admin path as JSON. Any failure shows a toast (unless quiet) and throws ApiError.
@@ -27,7 +28,7 @@ export async function api<T>(path: string, opts: Opts = {}): Promise<T> {
       method: opts.method ?? 'GET',
       credentials: 'same-origin',
       headers: opts.body === undefined ? undefined : { 'content-type': 'application/json' },
-      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+      body: opts.form ?? (opts.body === undefined ? undefined : JSON.stringify(opts.body)),
     });
   } catch {
     return fail(0, 'network', opts.quiet);
