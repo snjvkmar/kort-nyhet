@@ -55,8 +55,8 @@ export async function getFeed(db: D1Database, opts: FeedOptions = {}): Promise<F
   const { results } = await db.prepare(sql).bind(...params, limit + 1).all<Card>();
 
   const hasMore = results.length > limit;
-  const cards = hasMore ? results.slice(0, limit) : results;
-  return { cards, nextCursor: hasMore ? encodeCursor(cards[cards.length - 1]) : null };
+  const items = hasMore ? results.slice(0, limit) : results;
+  return { items, nextCursor: hasMore ? encodeCursor(items[items.length - 1]) : null };
 }
 
 /** A single card, only if readers may see it. */

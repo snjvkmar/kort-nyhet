@@ -1,8 +1,10 @@
 import { Hono } from 'hono';
+import { jsonError, publicRoutes } from './routes/public';
 
 const app = new Hono<{ Bindings: Env }>();
 
 app.get('/api/health', (c) => c.json({ ok: true }));
+app.route('/', publicRoutes);
 
 const isNavigation = (req: Request) =>
   req.method === 'GET' &&
@@ -15,9 +17,15 @@ app.on('GET', ['/admin', '/admin/*'], (c) => {
   return c.env.ASSETS.fetch(new URL('/admin/', c.req.url));
 });
 
-app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404));
+app.all('/api/*', () => jsonError('not_found', 404));
+app.all('/img/*', () => jsonError('not_found', 404));
 
-// Everything else (incl. /img/* until prompt 4) falls through to static assets.
+app.onError((err) => {
+  console.error(err);
+  return jsonError('internal_error', 500);
+});
+
+// Everything else falls through to static assets.
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default app;

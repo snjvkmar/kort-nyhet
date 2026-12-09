@@ -33,20 +33,20 @@ beforeEach(async () => {
 describe('getFeed', () => {
   it('pages newest first with a cursor and no gaps or repeats', async () => {
     const p1 = await getFeed(env.DB, { limit: 20, now: NOW });
-    expect(p1.cards).toHaveLength(20);
+    expect(p1.items).toHaveLength(20);
     expect(p1.nextCursor).not.toBeNull();
     const p2 = await getFeed(env.DB, { limit: 20, cursor: p1.nextCursor!, now: NOW });
-    expect(p2.cards).toHaveLength(5);
+    expect(p2.items).toHaveLength(5);
     expect(p2.nextCursor).toBeNull();
 
-    const all = [...p1.cards, ...p2.cards];
+    const all = [...p1.items, ...p2.items];
     expect(new Set(all.map((c) => c.id)).size).toBe(25);
     const keys = all.map((c) => `${c.published_at}|${c.id}`);
     expect(keys).toEqual([...keys].sort().reverse());
   });
 
   it('excludes drafts, archived, scheduled and inactive-category cards', async () => {
-    const { cards } = await getFeed(env.DB, { limit: 50, now: NOW });
+    const { items: cards } = await getFeed(env.DB, { limit: 50, now: NOW });
     const ids = cards.map((c) => c.id);
     for (const n of [100, 101, 102, 103]) expect(ids).not.toContain(id(n));
     expect(cards.every((c) => c.status === 'published')).toBe(true);
@@ -54,12 +54,12 @@ describe('getFeed', () => {
 
   it('shows a scheduled card once its time has passed', async () => {
     const later = new Date(NOW.getTime() + 2 * 3600_000);
-    const { cards } = await getFeed(env.DB, { limit: 50, now: later });
+    const { items: cards } = await getFeed(env.DB, { limit: 50, now: later });
     expect(cards[0].id).toBe(id(101));
   });
 
   it('filters by category slug', async () => {
-    const { cards } = await getFeed(env.DB, { categorySlug: 'kultur', limit: 50, now: NOW });
+    const { items: cards } = await getFeed(env.DB, { categorySlug: 'kultur', limit: 50, now: NOW });
     expect(cards).toHaveLength(12);
     expect(cards.every((c) => c.category_id === 2)).toBe(true);
   });

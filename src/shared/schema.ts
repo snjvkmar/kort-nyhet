@@ -61,7 +61,7 @@ export const FeedQuery = z.object({
 });
 
 export const FeedResponse = z.object({
-  cards: z.array(Card),
+  items: z.array(Card),
   nextCursor: z.string().nullable(),
 });
 

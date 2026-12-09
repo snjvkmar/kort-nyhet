@@ -9,3 +9,8 @@
 - seed/dev.sql: 6 categories, 20 published Norwegian dev cards (published_at relative to now, last 3 days), dev@example.com as admin. Re-runnable.
 - src/shared/schema.ts (zod 4, added as planned for shared validation) and src/worker/db.ts: listCategories, getFeed (keyset cursor published_at|id, limit 20, max 50), getCard. Readers never see drafts, archived, future or inactive-category cards.
 - Tests apply migrations via readD1Migrations/applyD1Migrations in a setup file; 9 tests pass.
+
+## 3. Public API (2026-12-09)
+- src/worker/routes/public.ts: /api/categories ({items}), /api/feed (zod FeedQuery, {items, nextCursor}), /api/cards/:id (404 unless visible), /img/:key (R2 stream, keys may contain slashes, immutable 1-year cache).
+- Categories and feed cached 30 s in caches.default keyed by full URL; only 200s are cached. Bad query returns 400 {error:"invalid_query"}; unknown /api and /img paths and errors return JSON {error}.
+- FeedResponse field renamed cards -> items to match the plan. test/public-api.test.ts adds 17 tests; 26 pass in total.
