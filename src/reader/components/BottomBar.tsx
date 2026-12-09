@@ -10,6 +10,7 @@ export function BottomBar({ card }: { card: Card }) {
         <span class="bottombar-title">{card.teaser || strings.readMoreAt(card.source_name)}</span>
         <span class="bottombar-sub">{strings.tapToRead}</span>
       </span>
+      <span class="sr-only">{strings.opensNewTab}</span>
       <ArrowIcon />
     </a>
   );

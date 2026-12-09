@@ -32,8 +32,9 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 14px;
 }
-.manage tr.inactive td:not(:nth-child(4)) {
-  opacity: 0.55;
+.manage tr.inactive td:not(:nth-child(4)),
+.manage tr.inactive input {
+  color: var(--muted);
 }
 .switch {
   display: inline-flex;
@@ -53,12 +54,4 @@
   margin-left: 8px;
   color: var(--accent);
   border-color: var(--accent);
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }

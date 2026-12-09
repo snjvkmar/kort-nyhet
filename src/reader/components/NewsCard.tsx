@@ -11,9 +11,9 @@ import { BookmarkIcon, ShareIcon } from './Icons';
 /** Muted Nordic tones for cards without an image, picked by category id. */
 const BLOCK_COLOURS = ['#2F5D7C', '#4F6F52', '#8A5A44', '#5C5470', '#3E6A6E', '#7A6A3A'];
 
-type Props = { card: Card; category?: Category; eager?: boolean };
+type Props = { card: Card; category?: Category; eager?: boolean; pos?: number; size?: number };
 
-export function NewsCard({ card, category, eager }: Props) {
+export function NewsCard({ card, category, eager, pos, size }: Props) {
   const saved = useSaved();
   const isSaved = saved.isSaved(card.id);
   const toggleSave = () => showToast(saved.toggle(card) ? strings.savedToast : strings.unsavedToast);
@@ -21,7 +21,13 @@ export function NewsCard({ card, category, eager }: Props) {
   const colour = BLOCK_COLOURS[(card.category_id - 1 + BLOCK_COLOURS.length) % BLOCK_COLOURS.length];
 
   return (
-    <article class="card" aria-labelledby={`h-${card.id}`}>
+    <article
+      class="card"
+      aria-labelledby={`h-${card.id}`}
+      aria-posinset={pos}
+      aria-setsize={pos ? size : undefined}
+      tabIndex={pos ? 0 : undefined}
+    >
       <div class="card-media" style={card.image_key ? undefined : { background: colour }}>
         {card.image_key ? (
           <img
@@ -58,7 +64,12 @@ export function NewsCard({ card, category, eager }: Props) {
         <p class="card-meta">
           {meta.map((m, i) => (
             <Fragment key={i}>
-              {i > 0 && <span class="sep" aria-hidden="true"> | </span>}
+              {i > 0 && (
+                <>
+                  <span class="sep" aria-hidden="true"> | </span>
+                  <span class="sr-only">, </span>
+                </>
+              )}
               <span>{m}</span>
             </Fragment>
           ))}

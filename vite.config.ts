@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { cloudflare } from '@cloudflare/vite-plugin';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { pwaOptions } from './pwa.config';
+import { pwaOptions } from './pwa.config.ts';
 
 // vite-plugin-pwa adds the manifest link to every HTML entry; the admin must not get it.
 const adminWithoutManifest: Plugin = {

@@ -1,5 +1,7 @@
+import { useRef } from 'preact/hooks';
 import { strings } from '../../shared/strings';
 import type { Category } from '../api';
+import { useCardKeys } from '../components/cardKeys';
 import { NewsCard } from '../components/NewsCard';
 import { useSaved } from '../saved';
 
@@ -7,6 +9,8 @@ import { useSaved } from '../saved';
 export function SavedPage({ categories }: { categories: Category[] }) {
   const { list } = useSaved();
   const byId = new Map(categories.map((c) => [c.id, c]));
+  const box = useRef<HTMLDivElement>(null);
+  useCardKeys(box);
   return (
     <>
       <header class="topbar">
@@ -15,15 +19,24 @@ export function SavedPage({ categories }: { categories: Category[] }) {
         </div>
       </header>
       <main class="feed-wrap">
-        <div class="feed">
+        <div class="feed" ref={box} role="feed" aria-label={strings.savedTitle}>
           {list.map((card, i) => (
-            <NewsCard key={card.id} card={card} category={byId.get(card.category_id)} eager={i < 2} />
+            <NewsCard
+              key={card.id}
+              card={card}
+              category={byId.get(card.category_id)}
+              eager={i < 2}
+              pos={i + 1}
+              size={list.length}
+            />
           ))}
           {!list.length && (
-            <div class="feed-status" role="status">
-              <p class="feed-end-title">{strings.savedEmpty}</p>
+            <article class="feed-status" aria-labelledby="saved-empty">
+              <h2 id="saved-empty" class="feed-end-title">
+                {strings.savedEmpty}
+              </h2>
               <p>{strings.savedEmptyHint}</p>
-            </div>
+            </article>
           )}
         </div>
       </main>

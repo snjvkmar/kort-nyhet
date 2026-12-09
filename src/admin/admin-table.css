@@ -79,7 +79,7 @@ table.cards {
   border-style: dashed;
 }
 .badge-archived {
-  opacity: 0.7;
+  border-style: dotted;
 }
 
 .confirm {
@@ -128,7 +128,7 @@ table.cards {
 }
 .toast-error {
   background: var(--alert);
-  color: #fff;
+  color: var(--surface);
 }
 
 

@@ -124,4 +124,9 @@
 }
 .icon-btn[aria-pressed='true'] {
   background: var(--accent);
+  color: var(--surface);
+}
+.card:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius);
 }

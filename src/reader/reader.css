@@ -141,7 +141,7 @@ body {
   margin: 0;
   padding: 8px var(--side);
   background: var(--alert);
-  color: #fff;
+  color: var(--surface);
   font-size: 13px;
   text-align: center;
 }
@@ -167,4 +167,12 @@ body {
   * {
     scroll-behavior: auto !important;
   }
+}
+.topbar-brand .wordmark {
+  margin: 0;
+}
+.feed-status > [role='status'] {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
 }

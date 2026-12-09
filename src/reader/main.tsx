@@ -38,7 +38,7 @@ function FeedPage() {
     <>
       <header class="topbar">
         <div class="topbar-brand">
-          <span class="wordmark">{strings.appName}</span>
+          <h1 class="wordmark">{strings.appName}</h1>
         </div>
         <CategorySlider categories={categories} active={active} onSelect={select} />
       </header>

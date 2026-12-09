@@ -16,6 +16,8 @@ export const strings = {
   share: 'Del',
   readMoreAt: (source: string) => `Les hele saken hos ${source}`,
   tapToRead: 'Trykk for å lese mer',
+  opensNewTab: '(åpnes i ny fane)',
+  feedLabel: 'Nyheter',
   justNow: 'nå nettopp',
 
   loading: 'Laster nyheter …',
