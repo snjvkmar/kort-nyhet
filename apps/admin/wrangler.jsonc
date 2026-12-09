@@ -17,7 +17,7 @@
     {
       "binding": "DB",
       "database_name": "kort-nyhet",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "722487cb-6e61-4c20-958f-41432698376b",
       "migrations_dir": "../../migrations"
     }
   ],
@@ -39,7 +39,7 @@
         {
           "binding": "DB",
           "database_name": "kort-nyhet",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "722487cb-6e61-4c20-958f-41432698376b",
           "migrations_dir": "../../migrations"
         }
       ],
