@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { strings } from '../../shared/strings';
 import type { Category } from '../api';
 import { reducedMotion } from '../prefs';
+import { noteCardViewed } from '../pwa';
 import { useOnline } from '../toast';
 import { useFeed } from '../useFeed';
 import { NewsCard } from './NewsCard';
@@ -42,7 +43,9 @@ export function Feed({ category, startId, categories, refreshKey }: Props) {
   const lastSeen = useRef(-1);
   const onScroll = () => {
     const i = currentIndex();
-    if (i !== lastSeen.current) seen((lastSeen.current = i));
+    if (i === lastSeen.current) return;
+    seen((lastSeen.current = i));
+    noteCardViewed(items[i]?.id);
   };
   useEffect(() => {
     lastSeen.current = -1;

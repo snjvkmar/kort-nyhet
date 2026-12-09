@@ -5,7 +5,7 @@
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
-    "types": ["vite/client"]
+    "types": ["vite/client", "vite-plugin-pwa/preact"]
   },
   "include": ["src/reader", "src/admin", "src/shared"]
 }

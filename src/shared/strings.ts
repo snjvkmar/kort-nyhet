@@ -61,4 +61,10 @@ export const strings = {
     'Velg «Legg til på Hjem-skjerm».',
     'Trykk «Legg til». Appen ligger nå på hjemskjermen.',
   ],
+
+  // PWA
+  updateAvailable: 'Ny versjon',
+  updateNow: 'Oppdater',
+  installApp: 'Installer appen',
+  installDismiss: 'Ikke nå',
 } as const;

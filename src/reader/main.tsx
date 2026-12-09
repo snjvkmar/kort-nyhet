@@ -5,6 +5,7 @@ import '../shared/theme.css';
 import './reader.css';
 import './card.css';
 import './more.css';
+import './pwa.css';
 import { strings } from '../shared/strings';
 import { fetchCategories, type Category } from './api';
 import { CategorySlider } from './components/CategorySlider';
@@ -13,6 +14,7 @@ import { TabBar } from './components/TabBar';
 import { MorePage } from './pages/MorePage';
 import { SavedPage } from './pages/SavedPage';
 import { applyPrefs, loadPrefs } from './prefs';
+import { PwaNotices } from './pwa';
 import { useOnline, useToast } from './toast';
 
 applyPrefs(loadPrefs());
@@ -87,6 +89,7 @@ function App() {
           <Route default component={FeedPage} />
         </Router>
         <Notices />
+        <PwaNotices />
         <TabBar />
       </div>
     </LocationProvider>

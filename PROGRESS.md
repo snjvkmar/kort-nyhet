@@ -26,3 +26,9 @@
 - Bookmark saves full card snapshots in localStorage (kn.saved.v1, newest first, max 200); /lagret shows them as the same snap cards. Pure helpers live in src/reader/store.ts so the Worker test suite can cover them.
 - /mer: theme (system/light/dark via data-theme on html), text size (normal/large via data-text), about, iPhone install steps. Prefs in kn.prefs.v1, applied before first render.
 - End card "Du er à jour", empty/error states with retry (auto-retry when back online), offline banner via navigator.onLine; reduced motion turns JS smooth scrolling off too. 4 new tests, 32 pass; checked in Chromium (iPhone 13) with screenshots in project files screenshots/prompt-5.
+
+## 6. PWA (2026-12-09)
+- vite-plugin-pwa 2 (generateSW) with options in pwa.config.ts; workbox-window added as its peer for the update prompt. Manifest per plan; icons generated from public/icon.svg with @vite-pwa/assets-generator (npm run icons, PNGs committed).
+- Precache reader shell only (admin entry and admin-* chunks ignored); index.html is precached as / because Workers assets redirect /index.html. Feed/categories NetworkFirst 3 s, /img CacheFirst; fallback denylist /admin, /api/, /img/. A small Vite plugin strips the manifest link from admin HTML.
+- src/reader/pwa.tsx: registerType prompt with "Ny versjon / Oppdater" toast, beforeinstallprompt captured and an install chip after the 5th distinct card (dismiss remembered). iOS meta tags and apple-touch-icon in index.html.
+- Checked on a production build (vite preview, Chromium): /admin registers no SW and has no manifest, offline reload shows the cached feed, update toast reloads into the new build. 32 tests pass; screenshots in screenshots/prompt-6. Seed has no images, so /img caching was not exercised.
