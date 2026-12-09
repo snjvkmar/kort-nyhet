@@ -1,0 +1,150 @@
+/* Card table, badges, confirm dialog and toasts. */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+table.cards {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cards th,
+.cards td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.cards th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.cards tbody tr:last-child td {
+  border-bottom: 0;
+}
+.col-headline {
+  min-width: 260px;
+}
+.col-headline a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 550;
+}
+.col-headline a:hover {
+  text-decoration: underline;
+}
+.nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cards .actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.actions .btn + .btn {
+  margin-left: 6px;
+}
+.empty {
+  padding: 24px;
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+.list-foot {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  min-height: 72px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge-published {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.badge-scheduled {
+  color: var(--text);
+  border-color: var(--text);
+  border-style: dashed;
+}
+.badge-archived {
+  opacity: 0.7;
+}
+
+.confirm {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 20px;
+  max-width: 420px;
+}
+.confirm::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+.confirm h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.confirm p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+.toast {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--bg);
+  text-align: left;
+  cursor: pointer;
+  max-width: 360px;
+}
+.toast-error {
+  background: var(--alert);
+  color: #fff;
+}
+
+
+/* Tablet: author column hides, row actions stack. */
+@media (max-width: 900px) {
+  .col-author {
+    display: none;
+  }
+  .col-headline {
+    min-width: 200px;
+  }
+  .cards td.actions {
+    white-space: normal;
+    width: 1%;
+  }
+  .cards td.actions .btn {
+    margin: 2px 0 2px 6px;
+  }
+}

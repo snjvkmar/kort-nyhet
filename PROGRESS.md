@@ -44,3 +44,9 @@
 - Editors delete drafts only, admins any card. GET /categories is open to editors (card form needs it); other category, editor and audit routes need requireAdmin. Admins cannot demote or remove themselves. Category with cards cannot be deleted (409, deactivate instead).
 - Every write runs its audit_log row in the same D1 batch. Uploads: field "file", <= 2 MB, webp/jpeg/png checked by magic bytes, key yyyy/mm/{ulid}.ext, no new dependency (small ULID helper in src/worker/ulid.ts).
 - Publish/unpublish reach readers within the 30 s feed cache. Bad bodies return 400 {error:"invalid_body", issues:[{path,message}]}. 29 new tests (dev bypass on localhost), 78 pass.
+
+## 9. Admin shell and card list (2026-12-09)
+- src/admin: preact-iso router scoped to /admin; shell loads /me and /categories once (SessionContext). Sidebar Kort, Kategorier, Redaktører, Aktivitet (last three admin only; placeholders until prompt 11), header with email, role and "Logg ut" to /cdn-cgi/access/logout. Below 900 px the sidebar becomes a top strip.
+- /admin/kort: table (headline, category, status badge incl. scheduled, published_at in Oslo time, author), status/category selects and 300 ms debounced search kept in the URL query, cursor "Last flere", row actions edit (links to /admin/kort/:id, built in prompt 10), publish/unpublish, delete via a native <dialog> confirm. Editors only see delete on drafts.
+- api.ts fetch wrapper maps {error} codes to nb-NO toasts (toast.tsx, stacked, errors stay 6 s). Unpublish keeps published_at (prompt 8 API), so drafts show "–" in the list.
+- test/admin-status.test.ts adds 3 tests (81 pass). Checked in Chromium on vite dev with the dev bypass; screenshots in project files screenshots/prompt-9.
