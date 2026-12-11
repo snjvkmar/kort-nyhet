@@ -1,4 +1,5 @@
 import { Fragment } from 'preact';
+import { useRef } from 'preact/hooks';
 import { strings } from '../strings';
 import { imageUrl, type Card, type Category } from './api';
 import { useSaved } from './saved';
@@ -6,6 +7,7 @@ import { shareCard } from './share';
 import { showToast } from './toast';
 import { timeAgo } from './time';
 import { BottomBar } from './BottomBar';
+import { useFitText } from './fit';
 import { BookmarkIcon, ShareIcon } from './Icons';
 
 /** Muted Nordic tones for cards without an image, picked by category id. */
@@ -14,6 +16,8 @@ const BLOCK_COLOURS = ['#2F5D7C', '#4F6F52', '#8A5A44', '#5C5470', '#3E6A6E', '#
 type Props = { card: Card; category?: Category; eager?: boolean; pos?: number; size?: number };
 
 export function NewsCard({ card, category, eager, pos, size }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  useFitText(ref, card.headline + card.summary + (card.author ?? ''));
   const saved = useSaved();
   const isSaved = saved.isSaved(card.id);
   const toggleSave = () => showToast(saved.toggle(card) ? strings.savedToast : strings.unsavedToast);
@@ -22,6 +26,7 @@ export function NewsCard({ card, category, eager, pos, size }: Props) {
 
   return (
     <article
+      ref={ref}
       class="card"
       aria-labelledby={`h-${card.id}`}
       aria-posinset={pos}

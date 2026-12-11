@@ -32,7 +32,7 @@ Admin Worker (/api/admin/*, Access JWT required; also GET /api/health and /img/:
 ## Design (Nordic)
 CSS variables in packages/shared/src/theme.css, light / dark:
 --bg #F7F5F0 / #12171D, --surface #FFFFFF / #1B222A, --text #1C2430 / #ECEFF2, --muted #5B6573 / #9AA5B1, --line #E3DED4 / #2A333D, --accent #2F5D7C / #7FB0CF, --alert #B23A48 / #E07A86.
-Font Inter (self-hosted variable, latin subset), system fallback. Headline 22/28 weight 650, summary 17/26, meta 13 muted. Radius 12 px, 1 px --line borders, no shadows or gradients, 20 px side padding. Active chip: --text with 2 px --accent underline. Wordmark "kort nyhet" lowercase Inter 700 with a small --accent square. Icon: --accent rounded square with white lowercase k.
+Font Inter (self-hosted variable, latin subset), system fallback. Headline 22/28 weight 650, summary 17/26, meta 13 muted. Long cards on short screens step down (card/fit.ts) to at least 19/24 and 15/22 with a 2:1 picture. Radius 12 px, 1 px --line borders, no shadows or gradients, 20 px side padding. Active chip: --text with 2 px --accent underline. Wordmark "kort nyhet" lowercase Inter 700 with a small --accent square. Icon: --accent rounded square with white lowercase k.
 
 ## Conventions
 - All UI text in packages/shared/src/strings.ts (nb-NO).

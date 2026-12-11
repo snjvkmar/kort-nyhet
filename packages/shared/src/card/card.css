@@ -130,3 +130,46 @@
   outline-offset: -4px;
   border-radius: var(--radius);
 }
+
+/* Fit steps for long text on small phones (set by useFitText, card/fit.ts). Never below 15/22. */
+.card[data-fit='1'] .card-headline,
+.card[data-fit='2'] .card-headline {
+  font-size: 20px;
+  line-height: 26px;
+}
+.card[data-fit='1'] .card-summary,
+.card[data-fit='2'] .card-summary {
+  font-size: 16px;
+  line-height: 24px;
+}
+.card[data-fit='2'] .card-media,
+.card[data-fit='3'] .card-media {
+  aspect-ratio: 2 / 1;
+}
+.card[data-fit='3'] .card-headline {
+  font-size: 19px;
+  line-height: 24px;
+}
+.card[data-fit='3'] .card-summary {
+  font-size: 15px;
+  line-height: 22px;
+}
+/* Large text steps down less: it stays larger than normal text at every step. */
+:root[data-text='large'] .card[data-fit='1'] .card-headline,
+:root[data-text='large'] .card[data-fit='2'] .card-headline {
+  font-size: 23px;
+  line-height: 29px;
+}
+:root[data-text='large'] .card[data-fit='1'] .card-summary,
+:root[data-text='large'] .card[data-fit='2'] .card-summary {
+  font-size: 18px;
+  line-height: 27px;
+}
+:root[data-text='large'] .card[data-fit='3'] .card-headline {
+  font-size: 22px;
+  line-height: 28px;
+}
+:root[data-text='large'] .card[data-fit='3'] .card-summary {
+  font-size: 17px;
+  line-height: 26px;
+}
