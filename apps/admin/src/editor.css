@@ -50,6 +50,15 @@
 .ferror {
   color: var(--alert);
 }
+.counter.warn,
+.fwarn {
+  color: var(--text);
+  font-weight: 600;
+}
+.fwarn {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
 .ffield textarea {
   font: inherit;
   font-size: 15px;

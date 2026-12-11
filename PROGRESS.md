@@ -79,3 +79,9 @@
 - seed/demo: 24 Norwegian demo cards (4 per category) in cards.json, sharing 3 own flat illustrations (fjord, nordlys, diagram; 90 KB total) drawn by make_images.py (Pillow, only needed to redraw).
 - scripts/demo.mjs via npm run demo:add / demo:remove (live, --remote --env production) and :local variants. Uploads images to R2 demo/*, inserts categories with INSERT OR IGNORE, cards marked created_by='demo', re-runnable. Remove deletes only demo cards and images, keeps categories. No editor rows.
 - Checked locally: add, re-add (still 24), reader shows images, remove empties the feed and /img/demo/* 404s. DEPLOY.md has a short section. No TS changes; typecheck and 94 tests pass.
+
+## Mobile layout tweaks (2026-12-11)
+- Card picture runs edge to edge (no side margin or rounded corners); text keeps 20 px padding.
+- «Les hele saken» bar is a full-width strip above the tab bar with a light --accent tint and top line, so it does not read as navigation.
+- Limits in shared schema: headline max 70 characters, summary max 50 words (still max 400 chars, as in the DB check). Admin shows a live word counter; under 25 words is a warning, not an error. DB unchanged, no migration.
+- Typecheck and 97 tests pass (reader 33, admin 64). Checked in Chromium at 375x667 light/dark and the admin editor.

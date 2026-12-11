@@ -48,9 +48,15 @@ describe('card form validation', () => {
     expect(toPayload(good)).toMatchObject({ teaser: null, author: null, image_key: null, image_alt: null });
   });
   it('flags missing, too long and non-https fields', () => {
-    const res = validate({ ...good, category_id: '', headline: 'x'.repeat(101), source_url: 'http://nrk.no' });
+    const res = validate({ ...good, category_id: '', headline: 'x'.repeat(71), source_url: 'http://nrk.no' });
     expect(res.ok).toBe(false);
     if (!res.ok) expect(res.errors).toEqual({ category_id: 'required', headline: 'tooLong', source_url: 'https' });
+  });
+  it('blocks summaries over 50 words but allows short ones', () => {
+    const long = validate({ ...good, summary: 'ord '.repeat(51) });
+    expect(long.ok).toBe(false);
+    if (!long.ok) expect(long.errors).toEqual({ summary: 'tooManyWords' });
+    expect(validate({ ...good, summary: 'ord '.repeat(50) }).ok).toBe(true);
   });
   it('needs alt text when there is an image', () => {
     const res = validate({ ...good, image_key: '2026/12/a.webp' });

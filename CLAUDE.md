@@ -21,7 +21,7 @@ migrations (D1, root, shared) | seed (dev data) | scripts (dev.mjs, bundle-repor
 
 ## Data
 categories(id, slug, name, sort_order, is_active)
-cards(id ULID, category_id, headline <=100, summary <=400, image_key, image_alt, source_name, source_url https only, teaser, author, status draft|published|archived, published_at ISO UTC (future = scheduled), created_by, created_at, updated_at)
+cards(id ULID, category_id, headline <=70, summary <=50 words (25-50 advised, max 400 chars), image_key, image_alt, source_name, source_url https only, teaser, author, status draft|published|archived, published_at ISO UTC (future = scheduled), created_by, created_at, updated_at)
 editors(email, role editor|admin) | audit_log(id, at, email, action, card_id)
 Readers see status='published' AND published_at <= now. Feed: newest first, cursor = published_at|id, limit 20.
 

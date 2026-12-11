@@ -5,13 +5,14 @@
   scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
-  padding: 14px var(--side) 12px;
+  padding: 0 var(--side);
 }
+/* Picture runs edge to edge; text keeps the side padding. */
 .card-media {
   position: relative;
   flex: none;
+  margin: 0 calc(-1 * var(--side));
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--line);
 }
@@ -23,7 +24,7 @@
 }
 .card-media-label {
   position: absolute;
-  left: 16px;
+  left: var(--side);
   top: 14px;
   color: #fff;
   font-weight: 700;
@@ -33,7 +34,7 @@
 }
 .card-actions {
   position: absolute;
-  right: 10px;
+  right: calc(var(--side) - 6px);
   bottom: 10px;
   display: flex;
   gap: 8px;
@@ -73,7 +74,7 @@
   color: var(--muted);
 }
 
-/* Bottom bar: link to the publisher */
+/* Bottom bar: full-width strip linking to the publisher. Accent tint so it never reads as the tab bar. */
 .bottombar {
   flex: none;
   display: flex;
@@ -81,11 +82,10 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 56px;
-  margin-top: 12px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  margin: 12px calc(-1 * var(--side)) 0;
+  padding: 10px var(--side);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   color: var(--text);
   text-decoration: none;
 }

@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getCard, getFeed, listCategories } from '@kort-nyhet/shared/db';
-import { CardInput } from '@kort-nyhet/shared/schema';
+import { CardInput, countWords } from '@kort-nyhet/shared/schema';
 
 const NOW = new Date('2026-12-09T12:00:00Z');
 const B = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -88,6 +88,10 @@ describe('CardInput', () => {
   });
   it('rejects http URLs and long headlines', () => {
     expect(CardInput.safeParse({ ...base, source_url: 'http://a.no' }).success).toBe(false);
-    expect(CardInput.safeParse({ ...base, headline: 'x'.repeat(101) }).success).toBe(false);
+    expect(CardInput.safeParse({ ...base, headline: 'x'.repeat(71) }).success).toBe(false);
+  });
+  it('counts words and caps the summary at 50', () => {
+    expect(countWords('  Ny bru\nåpner  i dag ')).toBe(5);
+    expect(CardInput.safeParse({ ...base, summary: 'ord '.repeat(51) }).success).toBe(false);
   });
 });
