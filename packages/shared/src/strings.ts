@@ -116,6 +116,9 @@ export const strings = {
       chooseCategory: 'Velg kategori',
       headline: 'Overskrift',
       summary: 'Sammendrag',
+      summaryHint: 'Skriv 25–50 ord (rundt 40 er best), så teksten får plass på mobilen.',
+      words: (n: number) => `${n} ord`,
+      fewWords: 'Kort tekst: prøv minst 25 ord.',
       sourceName: 'Kilde',
       sourceNameHint: 'Navnet på utgiveren, f.eks. NRK',
       sourceUrl: 'Lenke til saken',
@@ -152,6 +155,7 @@ export const strings = {
       err: {
         required: 'Må fylles ut.',
         tooLong: 'For lang tekst.',
+        tooManyWords: 'Maks 50 ord, så teksten får plass på mobilen.',
         https: 'Må være en https-lenke.',
         altRequired: 'Bildet trenger alt-tekst.',
       } as Record<string, string>,

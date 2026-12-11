@@ -1,5 +1,5 @@
 import { CardCreate } from '@kort-nyhet/shared/admin-schema';
-import type { Card } from '@kort-nyhet/shared/schema';
+import { HEADLINE_MAX, type Card } from '@kort-nyhet/shared/schema';
 
 /** Editor form state: every field as the string the input holds. */
 export type FormValues = {
@@ -15,10 +15,11 @@ export type FormValues = {
 };
 export type FieldName = keyof FormValues;
 /** Error kinds, mapped to nb-NO text in strings.admin.editor.err. */
-export type FieldError = 'required' | 'tooLong' | 'https' | 'altRequired';
+export type FieldError = 'required' | 'tooLong' | 'tooManyWords' | 'https' | 'altRequired';
 export type FieldErrors = Partial<Record<FieldName, FieldError>>;
 
-export const LIMITS = { headline: 100, summary: 400, source_name: 80, teaser: 120, author: 80, image_alt: 200 } as const;
+/** Character limits with a counter. The summary counts words instead (SUMMARY_WORDS). */
+export const LIMITS = { headline: HEADLINE_MAX, source_name: 80, teaser: 120, author: 80, image_alt: 200 } as const;
 
 export function emptyForm(categoryId?: number): FormValues {
   return {
@@ -75,6 +76,7 @@ export function validate(v: FormValues): { ok: true; data: CardCreate } | { ok: 
       const field = issue.path[0] as FieldName;
       if (errors[field]) continue;
       if (issue.code === 'too_big') errors[field] = 'tooLong';
+      else if (issue.code === 'custom' && issue.message === 'tooManyWords') errors[field] = 'tooManyWords';
       else if (field === 'source_url' && payload.source_url !== '') errors[field] = 'https';
       else errors[field] = 'required';
     }

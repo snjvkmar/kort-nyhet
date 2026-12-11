@@ -23,8 +23,9 @@ describe('admin cards', () => {
   });
 
   it.each([
-    ['long headline', { headline: 'x'.repeat(101) }],
+    ['long headline', { headline: 'x'.repeat(71) }],
     ['long summary', { summary: 'x'.repeat(401) }],
+    ['summary over 50 words', { summary: 'ord '.repeat(51) }],
     ['http source', { source_url: 'http://example.com' }],
     ['missing source', { source_name: undefined }],
   ])('rejects %s with 400 invalid_body', async (_, bad) => {

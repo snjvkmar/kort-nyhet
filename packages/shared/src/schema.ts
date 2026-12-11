@@ -15,13 +15,24 @@ export const Category = z.object({
   is_active: z.boolean(),
 });
 
+/** Card text limits that fit one phone screen: headline on two lines, summary 25-50 words. */
+export const HEADLINE_MAX = 70;
+export const SUMMARY_WORDS = { min: 25, max: 50 } as const;
+export const countWords = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
 const optionalText = (max: number) => z.string().trim().max(max).nullable().optional();
 
 /** Card fields an editor writes (status and timing go through publish/unpublish). */
 export const CardFields = z.object({
   category_id: z.number().int().positive(),
-  headline: z.string().trim().min(1).max(100),
-  summary: z.string().trim().min(1).max(400),
+  headline: z.string().trim().min(1).max(HEADLINE_MAX),
+  // Max words is enforced; the minimum is a warning in the editor (short breaking news is fine).
+  summary: z
+    .string()
+    .trim()
+    .min(1)
+    .max(400)
+    .refine((s) => countWords(s) <= SUMMARY_WORDS.max, { message: 'tooManyWords' }),
   image_key: optionalText(200),
   image_alt: optionalText(200),
   source_name: z.string().trim().min(1).max(80),
