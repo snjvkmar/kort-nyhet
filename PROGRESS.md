@@ -85,3 +85,5 @@
 - «Les hele saken» bar is a full-width strip above the tab bar with a light --accent tint and top line, so it does not read as navigation.
 - Limits in shared schema: headline max 70 characters, summary max 50 words (still max 400 chars, as in the DB check). Admin shows a live word counter; under 25 words is a warning, not an error. DB unchanged, no migration.
 - Typecheck and 97 tests pass (reader 33, admin 64). Checked in Chromium at 375x667 light/dark and the admin editor.
+- Demo data updated for the new limits: every summary is now 25-30 words (tested: 30 words with a two-line headline is the most that fits at 375x667 without cutting the time/source line), headlines stay <=70 characters. New test apps/reader/test/demo.test.ts checks the demo cards against the shared limits.
+- Demo images redrawn at 1440x810 for sharp edge-to-edge display; the diagram and night-sky backgrounds no longer match --bg, and the bottom-right corner is left clear for the save/share buttons.
