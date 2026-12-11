@@ -87,3 +87,7 @@
 - Typecheck and 97 tests pass (reader 33, admin 64). Checked in Chromium at 375x667 light/dark and the admin editor.
 - Demo data updated for the new limits: every summary is now 25-30 words (tested: 30 words with a two-line headline is the most that fits at 375x667 without cutting the time/source line), headlines stay <=70 characters. New test apps/reader/test/demo.test.ts checks the demo cards against the shared limits.
 - Demo images redrawn at 1440x810 for sharp edge-to-edge display; the diagram and night-sky backgrounds no longer match --bg, and the bottom-right corner is left clear for the save/share buttons.
+
+## Text fits small phones (2026-12-11)
+- card/fit.ts (useFitText in NewsCard) steps a card down only when its text would be cut: 1) headline 20/26 + summary 16/24, 2) also picture 2:1, 3) 19/24 + 15/22. Short cards and tall phones keep full size; re-fits on resize, font load and Mer > Tekststørrelse. Large text steps down less (never below 22/28 + 17/26).
+- Measured with 30-50 word test cards: 50 words now fit at 375x667 and 393x659; 45 at 360x640. With large text, 40+ words can still be cut on short phones (accepted trade-off). Admin preview uses the same component.
