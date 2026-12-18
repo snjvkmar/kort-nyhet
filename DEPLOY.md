@@ -70,6 +70,17 @@ Running it again replaces the demo cards instead of doubling them. `npm run demo
 only the demo cards and images; your own cards and the categories stay. Locally the same works
 with `npm run demo:add:local` and `npm run demo:remove:local`. No editor rows are added.
 
+## Real headlines from RSS (optional, testing only)
+
+`npm run rss:add` fetches free RSS feeds (NRK per category plus regjeringen.no, listed in
+`scripts/rss-feeds.json`) and publishes up to 8 cards per feed with the real headline, a short
+summary and a link to the article. Feed pictures are never used: cards get our 3 demo
+illustrations (R2 `rss/`). Cards are marked `created_by = 'rss'`; running it again replaces
+them with the latest headlines, and `npm run rss:remove` deletes only them. Run it from your
+Mac. `npm run rss:check` only prints what it would add. Locally: `rss:add:local` /
+`rss:remove:local`. NRK's text belongs to NRK: keep this to a test copy you don't share
+publicly, and remove it before launch.
+
 ## Automatic deploys from GitHub (optional)
 
 `.github/workflows/ci.yml` runs typecheck and tests on every pull request and push. On `main`

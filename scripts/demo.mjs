@@ -5,17 +5,13 @@
 // Demo cards are marked created_by = 'demo' and their images live under demo/ in R2, so removing
 // them never touches cards an editor made. Categories are added only if missing and are kept on
 // remove (editors may have filed their own cards in them). No editor rows are ever written.
-import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { root, q, makeWrangler } from './wrangler.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const demo = join(root, 'seed', 'demo');
 const [action, where] = process.argv.slice(2);
 const local = where === '--local';
-const BUCKET = 'kort-nyhet-images';
 const MARK = 'demo';
 const IMAGES = {
   fjord: 'Tegning av fjell og en blå fjord en solrik dag',
@@ -28,25 +24,7 @@ const CATEGORIES = [
   ['okonomi', 'Økonomi', 40], ['kultur', 'Kultur', 50], ['teknologi', 'Teknologi', 60],
 ];
 
-const target = local
-  ? ['--local', '--persist-to', join(root, '.wrangler', 'state')]
-  : ['--remote', '--env', 'production'];
-const config = ['-c', join(root, 'apps', 'reader', 'wrangler.jsonc')];
-
-function wrangler(args, quiet = false) {
-  const win = process.platform === 'win32';
-  const r = spawnSync(win ? 'npx.cmd' : 'npx', ['wrangler', ...args], {
-    cwd: root, stdio: quiet ? 'pipe' : 'inherit', shell: win, encoding: 'utf8',
-  });
-  if (r.status !== 0) {
-    if (quiet) process.stderr.write((r.stdout ?? '') + (r.stderr ?? ''));
-    console.error(`\nStopped: wrangler ${args.slice(0, 3).join(' ')} failed (see above).`);
-    if (!local) console.error('Live site: check that `npx wrangler whoami` shows your account.');
-    process.exit(1);
-  }
-}
-
-const q = (s) => (s == null ? 'NULL' : `'${String(s).replaceAll("'", "''")}'`);
+const w = makeWrangler(local);
 const cards = JSON.parse(readFileSync(join(demo, 'cards.json'), 'utf8'));
 
 function addSql() {
@@ -62,28 +40,21 @@ function addSql() {
   return lines.join('\n');
 }
 
-function runSql(sql) {
-  const file = join(mkdtempSync(join(tmpdir(), 'kort-demo-')), 'demo.sql');
-  writeFileSync(file, sql);
-  wrangler(['d1', 'execute', 'DB', ...target, ...config, `--file=${file}`, '--yes']);
-}
-
-const label = local ? 'local dev' : 'the live site';
+const label = w.label;
 if (action === 'add') {
   console.log(`Uploading 3 demo images to ${label}...`);
   for (const name of Object.keys(IMAGES)) {
-    wrangler(['r2', 'object', 'put', `${BUCKET}/demo/${name}.jpg`, ...target, ...config,
-      `--file=${join(demo, 'images', `${name}.jpg`)}`, '--content-type=image/jpeg'], true);
+    w.putImage(`demo/${name}.jpg`, join(demo, 'images', `${name}.jpg`));
   }
   console.log(`Adding ${cards.length} demo cards...`);
-  runSql(addSql());
+  w.runSql(addSql());
   console.log(`\nDone. Open ${label === 'local dev' ? 'http://localhost:5173' : 'your reader address'}; new cards show within 30 seconds.`);
 } else if (action === 'remove') {
   console.log(`Removing demo cards from ${label}...`);
-  runSql(`DELETE FROM cards WHERE created_by = '${MARK}';`);
+  w.runSql(`DELETE FROM cards WHERE created_by = '${MARK}';`);
   console.log('Removing demo images...');
   for (const name of Object.keys(IMAGES)) {
-    wrangler(['r2', 'object', 'delete', `${BUCKET}/demo/${name}.jpg`, ...target, ...config], true);
+    w.deleteImage(`demo/${name}.jpg`);
   }
   console.log('\nDone. Your own cards and categories were not touched.');
 } else {

@@ -91,3 +91,9 @@
 ## Text fits small phones (2026-12-11)
 - card/fit.ts (useFitText in NewsCard) steps a card down only when its text would be cut: 1) headline 20/26 + summary 16/24, 2) also picture 2:1, 3) 19/24 + 15/22. Short cards and tall phones keep full size; re-fits on resize, font load and Mer > Tekststørrelse. Large text steps down less (never below 22/28 + 17/26).
 - Measured with 30-50 word test cards: 50 words now fit at 375x667 and 393x659; 45 at 360x640. With large text, 40+ words can still be cut on short phones (accepted trade-off). Admin preview uses the same component.
+
+## RSS test content (2026-12-18)
+- scripts/rss.mjs (npm run rss:check / rss:add / rss:remove, :local variants) fetches the feeds in scripts/rss-feeds.json (NRK per category + regjeringen.no), up to 8 cards per feed, headline cut to 70 chars, summary to 50 words/400 chars, dates never in the future.
+- Cards marked created_by='rss', ids from a hash of the link, re-run replaces them. No feed pictures: the 3 demo illustrations are uploaded under rss/ in R2. Adds missing standard categories like demo:add.
+- Parsing lives in scripts/rss-parse.mjs (no deps, RSS + Atom), tested in apps/reader/test/rss.test.ts. demo.mjs now shares scripts/wrangler.mjs.
+- Checked locally with a fake feed: add, re-add (still 8), demo cards untouched, remove. Typecheck and 126 tests pass (reader 64, admin 62). Real feed URLs not yet checked (nrk.no blocked here).

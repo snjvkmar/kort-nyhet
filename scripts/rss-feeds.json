@@ -1,0 +1,9 @@
+[
+  { "cat": "innenriks", "source": "NRK", "url": "https://www.nrk.no/norge/toppsaker.rss" },
+  { "cat": "utenriks", "source": "NRK", "url": "https://www.nrk.no/urix/toppsaker.rss" },
+  { "cat": "sport", "source": "NRK", "url": "https://www.nrk.no/sport/toppsaker.rss" },
+  { "cat": "okonomi", "source": "NRK", "url": "https://www.nrk.no/okonomi/toppsaker.rss" },
+  { "cat": "kultur", "source": "NRK", "url": "https://www.nrk.no/kultur/toppsaker.rss" },
+  { "cat": "teknologi", "source": "NRK", "url": "https://www.nrk.no/viten/toppsaker.rss" },
+  { "cat": "innenriks", "source": "Regjeringen", "url": "https://www.regjeringen.no/no/aktuelt/nyheter/id2006120/?show=rss" }
+]
