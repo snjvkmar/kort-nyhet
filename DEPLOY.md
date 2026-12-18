@@ -72,8 +72,9 @@ with `npm run demo:add:local` and `npm run demo:remove:local`. No editor rows ar
 
 ## Real headlines from RSS (optional, testing only)
 
-`npm run rss:add` fetches free RSS feeds (NRK per category plus regjeringen.no, listed in
-`scripts/rss-feeds.json`) and publishes up to 8 cards per feed with the real headline, a short
+`npm run rss:add` fetches free RSS feeds (NRK for Innenriks, Utenriks, Sport, Kultur and
+Teknologi, plus regjeringen.no, listed in `scripts/rss-feeds.json`) and publishes up to 8 cards
+per feed (items with almost no summary are skipped; NRK has no Økonomi feed) with the real headline, a short
 summary and a link to the article. Feed pictures are never used: cards get our 3 demo
 illustrations (R2 `rss/`). Cards are marked `created_by = 'rss'`; running it again replaces
 them with the latest headlines, and `npm run rss:remove` deletes only them. Run it from your

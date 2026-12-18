@@ -72,10 +72,12 @@ export async function cardId(link) {
   return `01JRSS${hex.slice(0, 20).toUpperCase()}`;
 }
 
-/** Feed item -> card fields, or null if it can't make a valid card. */
-export function toCard(item, headlineMax = 70) {
+/** Feed item -> card fields, or null if it can't make a valid card (summaries under minWords
+ *  words, common in NRK feeds, would look empty on a card, so those items are skipped). */
+export function toCard(item, headlineMax = 70, minWords = 8) {
   const date = isoDate(item.date);
   if (!item.title || !item.link.startsWith('https://') || !date) return null;
-  const summary = shortSummary(item.summary || item.title);
+  const summary = shortSummary(item.summary);
+  if (summary.split(/\s+/).filter(Boolean).length < minWords) return null;
   return { headline: clip(item.title, headlineMax), summary, link: item.link, date };
 }
