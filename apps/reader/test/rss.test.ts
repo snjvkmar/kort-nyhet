@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { countWords, HEADLINE_MAX } from '@kort-nyhet/shared/schema';
 // @ts-expect-error plain JS helper shared with scripts/rss.mjs
 import { parseFeed, toCard, cardId, shortSummary, clip } from '../../../scripts/rss-parse.mjs';
+// @ts-expect-error plain JS helper shared with scripts/rss.mjs
+import { searchTerms, photoQueries, photoAlt, findPhoto } from '../../../scripts/stock-photo.mjs';
 
 const RSS = `<?xml version="1.0"?><rss><channel><title>NRK</title>
 <item><title><![CDATA[Stengt vei etter ras &amp; snø]]></title><link>https://www.nrk.no/a-1</link>
@@ -43,5 +45,35 @@ describe('rss import', () => {
     const id = await cardId('https://www.nrk.no/a-1');
     expect(id).toHaveLength(26);
     expect(await cardId('https://www.nrk.no/a-1')).toBe(id);
+  });
+});
+
+describe('rss stock photos', () => {
+  it('builds searches from headline words, skipping names and filler words', () => {
+    expect(searchTerms('Støre lover nye boliger i Oslo etter flommen')).toEqual(['boliger', 'flommen', 'støre']);
+    expect(photoQueries('Ras stengte veien', 'innenriks')).toEqual([
+      { query: 'stengte veien', locale: 'nb-NO' }, { query: 'stengte', locale: 'nb-NO' }, { query: 'norway town' }]);
+  });
+
+  it('keeps alt text under 200 chars with the photographer credit', () => {
+    const alt = photoAlt({ alt: 'x'.repeat(300), photographer: 'Kari Nordmann' });
+    expect(alt.length).toBeLessThanOrEqual(200);
+    expect(alt).toMatch(/^Illustrasjonsfoto: x+\. Foto: Kari Nordmann \/ Pexels$/);
+  });
+
+  it('picks an unused photo, falls through empty searches and stops on a bad key', async () => {
+    const urls: string[] = [];
+    const fake = async (u: URL) => {
+      urls.push(u.searchParams.get('query') ?? '');
+      const photos = urls.length === 1 ? [] : [{ id: 1, alt: 'Fotball', photographer: 'A', src: { large: 'https://images.pexels.com/1.jpeg' } },
+        { id: 2, alt: '', photographer: 'B', src: { large: 'https://images.pexels.com/2.jpeg' } }];
+      return new Response(JSON.stringify({ photos }));
+    };
+    const used = new Set([1]);
+    const p = await findPhoto('k', 'Brann vant cupfinalen', 'sport', used, fake);
+    expect(urls).toEqual(['cupfinalen brann', 'cupfinalen']);
+    expect(p).toMatchObject({ id: 2, url: 'https://images.pexels.com/2.jpeg', alt: 'Illustrasjonsfoto: bilde fra Pexels. Foto: B / Pexels' });
+    expect(used.has(2)).toBe(true);
+    await expect(findPhoto('bad', 'Ras', 'sport', used, async () => new Response('', { status: 401 }))).rejects.toThrow(/API key/);
   });
 });

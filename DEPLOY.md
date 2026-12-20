@@ -75,12 +75,28 @@ with `npm run demo:add:local` and `npm run demo:remove:local`. No editor rows ar
 `npm run rss:add` fetches free RSS feeds (NRK for Innenriks, Utenriks, Sport, Kultur and
 Teknologi, plus regjeringen.no, listed in `scripts/rss-feeds.json`) and publishes up to 8 cards
 per feed (items with almost no summary are skipped; NRK has no Økonomi feed) with the real headline, a short
-summary and a link to the article. Feed pictures are never used: cards get our 3 demo
-illustrations (R2 `rss/`). Cards are marked `created_by = 'rss'`; running it again replaces
+summary and a link to the article. Feed pictures are never used. With a free Pexels key
+(below) each card gets a matching stock photo, searched from the headline words (R2
+`rss/pexels-*.jpg`, photographer credited in the alt text); without a key, or when nothing
+matches, cards get our 3 demo illustrations (R2 `rss/`). Cards are marked `created_by = 'rss'`; running it again replaces
 them with the latest headlines, and `npm run rss:remove` deletes only them. Run it from your
 Mac. `npm run rss:check` only prints what it would add. Locally: `rss:add:local` /
 `rss:remove:local`. NRK's text belongs to NRK: keep this to a test copy you don't share
 publicly, and remove it before launch.
+
+Stock photos are illustrations, not pictures of the actual event, so a photo can look
+unrelated. To turn them on (free, takes 2 minutes):
+
+1. Make a free account at https://www.pexels.com/join and log in.
+2. Open https://www.pexels.com/api/new/, fill in the short form (for example "Testing a
+   news card app") and accept the terms. Your API key is shown on that page; copy it.
+3. In Terminal, in the repo folder (`cd ~/Documents/GitHub/kort-nyhet`), save it in a file
+   called `rss.env`, which Git ignores (replace `paste-your-key-here`):
+   `echo 'PEXELS_API_KEY=paste-your-key-here' > rss.env`
+4. Run `npm run rss:check` to see which photo each card would get, then `npm run rss:add`.
+
+The free key allows 200 searches an hour; one import uses about 40-120. If the limit is hit,
+the remaining cards simply get the demo illustrations.
 
 ## Automatic deploys from GitHub (optional)
 

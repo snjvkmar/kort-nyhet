@@ -28,6 +28,7 @@ export function makeWrangler(local) {
       if (!local) console.error('Live site: check that `npx wrangler whoami` shows your account.');
       process.exit(1);
     }
+    return r;
   }
 
   return {
@@ -36,6 +37,12 @@ export function makeWrangler(local) {
       const file = join(mkdtempSync(join(tmpdir(), 'kort-sql-')), 'cards.sql');
       writeFileSync(file, sql);
       wrangler(['d1', 'execute', 'DB', ...target, ...config, `--file=${file}`, '--yes']);
+    },
+    /** Rows of a SELECT. */
+    query(sql) {
+      const out = wrangler(['d1', 'execute', 'DB', ...target, ...config, `--command=${sql}`, '--json'], true).stdout;
+      const json = JSON.parse(out.slice(out.indexOf('[')));
+      return json.flatMap((r) => r.results ?? []);
     },
     putImage(key, file) {
       wrangler(['r2', 'object', 'put', `${BUCKET}/${key}`, ...target, ...config,

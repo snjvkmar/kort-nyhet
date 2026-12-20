@@ -97,3 +97,9 @@
 - Cards marked created_by='rss', ids from a hash of the link, re-run replaces them. No feed pictures: the 3 demo illustrations are uploaded under rss/ in R2. Adds missing standard categories like demo:add.
 - Parsing lives in scripts/rss-parse.mjs (no deps, RSS + Atom), tested in apps/reader/test/rss.test.ts. demo.mjs now shares scripts/wrangler.mjs.
 - Checked locally with a fake feed: add, re-add (still 8), demo cards untouched, remove. Typecheck and 127 tests pass (reader 63, admin 64). Real NRK feeds checked 2026-12-18: 5 work (no økonomi feed, removed), about half the items have 1-7 word summaries and are skipped (min 8 words), giving ~38 cards. regjeringen.no answers bots with a Cloudflare challenge from the cloud; the script just skips it if that happens on the Mac too.
+
+## Stock photos for RSS cards (2026-12-20)
+- With PEXELS_API_KEY (env var or gitignored rss.env) rss:add/rss:check give each card a Pexels photo; Pexels chosen over Unsplash because its license allows storing the file in our R2 with no required credit (we still credit the photographer in the alt text). Unsplash requires hotlinking plus attribution.
+- scripts/stock-photo.mjs: search words from the headline (no names, no filler words, longest first, locale nb-NO), then the best word, then an English category term; no photo reused within an import. No key, no match, bad key or rate limit: demo illustrations as before.
+- Photos stored as rss/pexels-<id>.jpg; re-import deletes photos no longer used, rss:remove deletes all of them (keys read from D1 via new wrangler.mjs query()).
+- Checked locally with stubbed feed + Pexels (add, re-add, remove, no-key fallback); real Pexels API not reachable from the cloud session. Typecheck and tests pass.
